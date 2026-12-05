@@ -1,0 +1,23 @@
+# --- 官方文件（版權屬原發行單位，不得隨本開放式參考書發佈）---
+official_references/*.pdf
+official_references/**/*.pdf
+official_references/README.md
+
+# --- 輸出產物（Pandoc / mdBook 匯出）---
+*.pdf
+book/
+_export/
+*.epub
+*.html
+
+# --- 編輯器與作業系統 ---
+.vscode/
+.obsidian/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# --- 版本標章／打包 ---
+*.zip
+*.tar.gz
