@@ -47,11 +47,34 @@
 - All changes are traceable in Git history so errata follow-ups can be
   tracked to commits.
 - The README progress table was originally kept in sync automatically by
-  `tools/sync_progress.py` (checkmark/empty-square statuses, counts, Chapters
-  badge).
+  `tools/sync_progress.py`; that tool was removed in commit `f97851c` and
+  the table is maintained manually.
+- In `book_project/`, only sources, scripts, templates, `config.yaml`, and
+  reports are versioned; generated intermediates (converted chapters,
+  assembled book files, PDFs, renders) and `implementation_plan.md` are
+  gitignored — see "Book Project Conventions" below.
 
 ## Licensing
 
 - All content — text and code examples alike -> CC BY-NC-SA 4.0 (`LICENSE`).
 - The former MIT dual-licensing (`LICENSE-CODE`) was dropped on 2026-12-06
   (decision #9); new documents must not reference `LICENSE-CODE`.
+
+## Book Project Conventions (`book_project/`)
+
+- **Source Markdown is read-only**: the pipeline never writes to the subject
+  folders; conversions go to `subjects/*/chapters/` only.
+- **Generated artifacts are not versioned**: `chapters/*.typ`, `book_*.typ`,
+  output PDFs, and `preview_renders/` are rebuildable via `build.py` and
+  gitignored; only scripts, templates, `config.yaml`, and reports are
+  versioned.
+- **Reports are versioned**: each subject keeps `chapter_manifest.md`,
+  `content_audit.md`, `layout_audit.md`, and `print_preflight.md` under
+  `subjects/*/reports/`.
+- **Honest preflight marking**: PASS only for verified checks; unverified
+  items (PDF/X-4, ICC, K100 CMYK, bleed, saddle-stitch thickness) stay
+  PENDING with an explanation — never claim compliance (decision #11).
+- **`config.yaml` is the single source of truth** for book metadata and
+  page/design specs; scripts must not hardcode these values.
+- Print and preview PDFs are compiled from the same Typst source (two page
+  variants), so their content can never diverge.

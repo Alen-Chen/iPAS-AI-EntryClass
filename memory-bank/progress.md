@@ -1,6 +1,6 @@
 # Progress
 
-> Last updated: 2026-12-06
+> Last updated: 2026-12-06 (synced after Typst pipeline commit `e6c09d6`)
 
 ## Overview
 
@@ -8,8 +8,11 @@
 - Course outlines: 2 / 2 done
 - Reference-book TOCs: 2 / 2 done (Subject 1 TOC is the 2nd edition)
 - Appendices: 0 / 5 (Subject 1 appendices A-E planned)
-- README: ✅ rewritten from scratch (2026-12-06); links fixed for the
-  subject-folder layout, progress table 32/32, pending commit
+- README: ✅ rewritten (2026-12-06), committed in `f97851c`
+- Book production (`book_project/` Typst pipeline): ✅ pipeline committed
+  (`e6c09d6`); print + preview PDFs built for both subjects; preflight
+  reports generated (PDF/X-4, ICC, K100, bleed, thickness = PENDING printer
+  confirmation; see `activeContext.md` for a known print-PDF drift)
 
 ## Subject 1: AI Fundamentals (科目一 人工智慧基礎概論) — 16/16
 
@@ -53,20 +56,40 @@
 | 15 | 第十五章 生成式AI導入流程與案例分析 | done |
 | 16 | 第十六章 複習與綜合討論 | done |
 
+## Book Production (`book_project/` — Typst A5 saddle-stitch pipeline)
+
+> Page counts per the committed preflight reports; see `activeContext.md`
+> for the known on-disk drift of the print PDFs.
+
+| Item | Subject 1 | Subject 2 |
+| --- | :---: | :---: |
+| Pipeline scripts, templates, config | ✅ | ✅ |
+| Markdown → Typst conversion (16 chapters) | ✅ | ✅ |
+| `book_print.pdf` (A5 + 3 mm bleed) | ✅ 272 pp | ✅ 312 pp |
+| `book_preview.pdf` (A5, bookmarks) | ✅ 269 pp | ✅ 311 pp |
+| Content audit (16/16 chapters, 0 errors) | ✅ | ✅ |
+| Layout audit + preflight reports | ✅ | ✅ |
+| PDF/X-4, ICC, K100, bleed, thickness | ⏳ printer confirmation | ⏳ printer confirmation |
+
 ## To-Do (Priority Order)
 
 1. [x] Rewrite `README.md` (progress table, links, badges adapted to
-   subject folders) — done 2026-12-06, pending commit
-2. [ ] Decide the fate of `LICENSE-CODE` and `tools/sync_progress.py`
-3. [ ] Commit pending changes (.gitignore modification, file deletions)
-4. [ ] Subject 1 Appendix A: official exercise questions & errata
+   subject folders) — done 2026-12-06, committed in `f97851c`
+2. [x] Decide the fate of `LICENSE-CODE` and `tools/sync_progress.py` —
+   resolved: both deleted, committed in `f97851c` (decisions #7/#9)
+3. [x] Book publishing pipeline (Typst) — committed in `e6c09d6`; supersedes
+   the old Pandoc/mdBook export idea
+4. [ ] Fix print-PDF drift: re-run `make_print_pdf.py` + `validate.py`
+   (see `activeContext.md` for commands)
+5. [ ] Printer confirmations: PDF/X version, ICC profile, K100 CMYK, bleed,
+   saddle-stitch thickness → finalize `print_preflight.md`
+6. [ ] Subject 1 Appendix A: official exercise questions & errata
    cross-reference
-5. [ ] Subject 1 Appendix B: Chinese-English glossary
-6. [ ] Subject 1 Appendix C: AI governance & data-privacy regulation quick
+7. [ ] Subject 1 Appendix B: Chinese-English glossary
+8. [ ] Subject 1 Appendix C: AI governance & data-privacy regulation quick
    reference (extended)
-7. [ ] Subject 1 Appendix D: recommended bibliography
-8. [ ] Subject 1 Appendix E: 16-week teaching schedule & chapter mapping
-9. [ ] (Optional) Pandoc/mdBook export configuration
+9. [ ] Subject 1 Appendix D: recommended bibliography
+10. [ ] Subject 1 Appendix E: 16-week teaching schedule & chapter mapping
 
 ## Legend
 

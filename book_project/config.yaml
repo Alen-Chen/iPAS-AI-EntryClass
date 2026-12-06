@@ -1,0 +1,80 @@
+# iPAS AI 應用規劃師參考書 — 出版建置設定
+# 本檔案為 build.py / analyze.py 的唯一設定來源。
+
+books:
+  subject1:
+    subject_id: subject1
+    source_dir: ../科目一_人工智慧基礎概論
+    title: "人工智慧基礎概論：從原理到企業應用"
+    subtitle: "iPAS AI 應用規劃師（初級）科目一 參考書"
+    short_title: "iPAS 科目一 人工智慧基礎概論"   # 偶數頁頁眉
+    chapter_glob: "科目一_參考書_第*章_*.md"
+    # 前置頁素材（僅使用既有內容，不編造）
+    front_matter_sources:
+      - ../README.md
+      - 科目一_人工智慧基礎概論_參考書目錄.md
+      - 科目一_人工智慧基礎概論_課程大綱.md
+
+  subject2:
+    subject_id: subject2
+    source_dir: ../科目二_生成式AI應用與規劃
+    title: "生成式 AI 應用與規劃"
+    subtitle: "iPAS AI 應用規劃師（初級）科目二 參考書"
+    short_title: "iPAS 科目二 生成式 AI 應用與規劃"
+    chapter_glob: "科目二_參考書_第*章_*.md"
+    front_matter_sources:
+      - ../README.md
+      - 科目二_生成式AI應用與規劃_參考書目錄.md
+      - 科目二_生成式AI應用與規劃_課程大綱.md
+
+# 頁面規格（A5 騎馬釘）
+page:
+  trim_width_mm: 148
+  trim_height_mm: 210
+  bleed_mm: 3            # 印刷版 MediaBox = 154 x 216；TrimBox/BleedBox 如右
+  # 邊界為「裁切後成品」之邊界；印刷版自動 +bleed_mm
+  margin_top_mm: 15
+  margin_bottom_mm: 18
+  margin_inside_mm: 18   # 裝訂側（奇偶頁自動鏡像）
+  margin_outside_mm: 14
+
+# 字級（pt）
+font_sizes:
+  chapter_title: 26      # 章節開頁標題（25–28 範圍）
+  h1: 17                 # 第一層標題（章內 ## 節）
+  h2: 14                 # 第二層標題（### 小節）
+  h3: 12                 # 第三層標題
+  body: 10.5
+  table: 9.5
+  caption: 9
+  header: 8
+  page_number: 9
+  note: 9
+
+# 字體堆疊（fontconfig 解析）
+fonts:
+  body: ["Noto Serif CJK TC", "Noto Sans CJK TC", "Noto Sans"]
+  heading: ["Noto Sans CJK TC", "Noto Sans"]
+  code: ["Noto Sans Mono CJK TC", "Noto Sans Mono"]
+
+# 色彩系統（黑白為主；彩色须可灰階辨識）
+colors:
+  chapter_accent: "#1F3A5F"   # 深藍：章節識別／主要標題
+  body: "#000000"             # 100% K 黑（正文）
+  secondary: "#404040"        # 深灰：次要文字
+  info_bg: "#F2F2F2"          # 淺灰：資訊框背景
+  exam_accent: "#1F4E79"      # 少量藍：考試重點
+
+# 行距與段落
+paragraph:
+  leading: 1.55          # 1.5–1.65 範圍
+  justify: true
+
+# 目錄
+toc:
+  depth: 2               # 章（=）＋節（==）；必要時第三層
+  title: "目錄"
+
+# 騎馬釘
+binding:
+  page_count_multiple: 4 # 總頁數须為 4 的倍數，不足時末尾補空白頁

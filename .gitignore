@@ -10,6 +10,20 @@ _export/
 *.epub
 *.html
 
+# --- 出版建置系統暫存（視覺檢查渲染圖，可隨時重產）---
+book_project/preview_renders/
+
+# --- 生成之 Typst 中間產物（由 build.py 自 Markdown 重產，不入版控）---
+book_project/subjects/*/chapters/
+book_project/subjects/*/book_print.typ
+book_project/subjects/*/book_preview.typ
+
+# --- 生成之稽核／檢查報告（由 analyze.py／validate.py 重產，不入版控）---
+book_project/subjects/*/reports/
+
+# --- 工作文件（計畫稿，不入版控）---
+implementation_plan.md
+
 # --- Python ---
 __pycache__/
 *.pyc
